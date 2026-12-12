@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>매장 프로그램 다운로드</title>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --panel: #12151c;
+    --panel-2: #171b24;
+    --border: #232733;
+    --text: #e8eaf0;
+    --muted: #8a90a0;
+    --accent: #4f9cff;
+    --accent-2: #7c5cff;
+    --ok: #22c55e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(1200px 600px at 20% -10%, #1a2436 0%, var(--bg) 55%), var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", "Malgun Gothic", Pretendard, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 64px 24px 80px; }
+  header { text-align: center; margin-bottom: 56px; }
+  .badge {
+    display: inline-block; font-size: 13px; color: var(--accent);
+    background: rgba(79,156,255,.12); border: 1px solid rgba(79,156,255,.3);
+    padding: 4px 12px; border-radius: 999px; margin-bottom: 18px; letter-spacing: .02em;
+  }
+  h1 { font-size: 32px; margin: 0 0 10px; font-weight: 700; letter-spacing: -0.02em; }
+  header p { color: var(--muted); margin: 0; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .card {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px;
+    display: flex; flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    opacity: .9;
+  }
+  .icon {
+    width: 48px; height: 48px; border-radius: 13px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 18px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: 0 8px 24px -8px rgba(79,156,255,.5);
+  }
+  .card h2 { font-size: 18px; margin: 0 0 6px; }
+  .card .desc { color: var(--muted); font-size: 13.5px; margin: 0 0 18px; flex: 1; }
+  .card .desc li { margin-bottom: 3px; }
+  .card .desc ul { margin: 0; padding-left: 18px; }
+  .meta {
+    display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted);
+    margin-bottom: 16px; min-height: 18px;
+  }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); flex: none; }
+  .ver { color: var(--text); font-weight: 600; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--text); color: #0b0d12; text-decoration: none;
+    font-weight: 700; font-size: 14.5px; padding: 12px 16px; border-radius: 10px;
+    transition: transform .12s ease, opacity .12s ease;
+  }
+  .btn:hover { opacity: .88; }
+  .btn:active { transform: scale(.98); }
+  .btn.loading { opacity: .5; pointer-events: none; }
+  .btn .sub { font-weight: 500; opacity: .6; font-size: 12px; }
+  footer { text-align: center; margin-top: 56px; color: var(--muted); font-size: 12.5px; }
+  footer a { color: var(--muted); }
+  .note {
+    margin-top: 10px; font-size: 11.5px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">매장 전용 · 내부 배포</span>
+    <h1>매장 업무 프로그램</h1>
+    <p>설치 후 자동 업데이트됩니다. 처음 실행 시 관리자 승인이 필요합니다.</p>
+  </header>
+
+  <div class="grid">
+    <div class="card" data-app="cafe">
+      <div class="icon">📋</div>
+      <h2>카페 매니저</h2>
+      <p class="desc">
+        <ul>
+          <li>매장마다 등록된 네이버 카페에 매일 시세표를 올립니다</li>
+          <li>사진·글 양식을 카페별로 관리합니다</li>
+          <li>실패한 곳만 골라 다시 올릴 수 있습니다</li>
+        </ul>
+      </p>
+      <div class="meta"><span class="dot"></span><span>최신 버전 <span class="ver" data-field="ver">확인 중…</span></span></div>
+      <a class="btn loading" data-field="dl" href="#">다운로드</a>
+    </div>
+
+    <div class="card" data-app="carrot">
+      <div class="icon">🥕</div>
+      <h2>당근·카톡 매니저</h2>
+      <p class="desc">
+        <ul>
+          <li>당근 비즈니스 글을 복사·수정해서 다시 올립니다</li>
+          <li>카카오톡 채널 게시물을 자동으로 고칩니다</li>
+          <li>여러 매장을 한 화면에서 관리합니다</li>
+        </ul>
+      </p>
+      <div class="meta"><span class="dot"></span><span>최신 버전 <span class="ver" data-field="ver">확인 중…</span></span></div>
+      <a class="btn loading" data-field="dl" href="#">다운로드</a>
+    </div>
+
+    <div class="card" data-app="hub">
+      <div class="icon">⬡</div>
+      <h2>Pocket Hub</h2>
+      <p class="desc">
+        <ul>
+          <li>매장 계정을 번호별로 묶어 크롬으로 엽니다</li>
+          <li>한 번 로그인하면 다음부터 그대로 열립니다</li>
+          <li>방문 기록은 남기지 않습니다</li>
+        </ul>
+      </p>
+      <div class="meta"><span class="dot"></span><span>최신 버전 <span class="ver" data-field="ver">확인 중…</span></span></div>
+      <a class="btn loading" data-field="dl" href="#">다운로드</a>
+    </div>
+  </div>
+
+  <p class="note">설치할 때 "Windows의 PC 보호" 경고가 뜨면 <b>추가 정보 → 실행</b>을 눌러 주세요.</p>
+  <footer>문의는 평소 쓰던 채널로 해 주세요.</footer>
+</div>
+
+<script>
+const SOURCES = {
+  cafe: {
+    kind: 'raw-json',
+    url: 'https://raw.githubusercontent.com/kkingpark/naverwriter-releases/main/latest.json',
+    parse: (j) => ({ version: j.payload.version, download: j.payload.url }),
+  },
+  carrot: {
+    kind: 'gh-release',
+    url: 'https://api.github.com/repos/kkingpark/bandphone-manager-updates/releases/latest',
+    asset: 'BandphoneManager_Setup.exe',
+  },
+  hub: {
+    kind: 'gh-release',
+    url: 'https://api.github.com/repos/kkingpark/pockethub-releases/releases/latest',
+  },
+};
+
+async function load(app, cfg) {
+  const card = document.querySelector(`[data-app="${app}"]`);
+  const verEl = card.querySelector('[data-field="ver"]');
+  const dlEl = card.querySelector('[data-field="dl"]');
+  try {
+    const res = await fetch(cfg.url, { cache: 'no-store' });
+    if (!res.ok) throw new Error('fetch failed');
+    const data = await res.json();
+    let version, download;
+    if (cfg.kind === 'raw-json') {
+      ({ version, download } = cfg.parse(data));
+    } else {
+      version = String(data.tag_name || '').replace(/^v/, '');
+      const assets = data.assets || [];
+      const found = cfg.asset
+        ? assets.find((a) => a.name === cfg.asset)
+        : assets.find((a) => /\.exe$/i.test(a.name) && !/blockmap/i.test(a.name));
+      download = found ? found.browser_download_url : (data.html_url || cfg.url);
+    }
+    verEl.textContent = 'v' + version;
+    dlEl.href = download;
+    dlEl.classList.remove('loading');
+    dlEl.innerHTML = `다운로드 <span class="sub">v${version}</span>`;
+  } catch (e) {
+    verEl.textContent = '확인 실패';
+    dlEl.classList.remove('loading');
+    dlEl.textContent = '새로고침 해 주세요';
+  }
+}
+
+Object.entries(SOURCES).forEach(([app, cfg]) => load(app, cfg));
+</script>
+</body>
+</html>
